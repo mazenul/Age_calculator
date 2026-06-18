@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="age_calculator">
+        <h1>Age Calculator</h1>
+    <div class="input_box">   
+        <input type="date" id="date" placeholder="Enter your date of birth">
+        <button id="calculate" onclick="calculateAge()">Calculate Age</button>
+    </div>
+        <p> Your age is <span id="age">0</span> years, <span id="months">0</span> months, and <span id="days">0</span> days.</p>
+    </div>
+
+   
+
+    <script >
+    let userInput = document.getElementById("date");
+    userInput.max = new Date().toISOString().split("T")[0];
+    function calculateAge() {
+        let dob = new Date(userInput.value);
+        let today = new Date();
+        let dm = (today.getMonth() + 1) - (dob.getMonth() + 1);
+        let dy = today.getFullYear() - dob.getFullYear();
+        let dd = today.getDate() - dob.getDate();
+        
+
+        document.getElementById("age").textContent = dy;
+        document.getElementById("months").textContent = dm;
+        document.getElementById("days").textContent = dd;
+    }
+    </script>
+</body>
+</html>

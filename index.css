@@ -1,0 +1,68 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    
+}
+
+body{
+   background: linear-gradient(135deg,rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+    color: #333;
+    line-height: 1.6;
+    width: 100%;
+    height: 100vh;
+   
+}
+
+.age_calculator{
+    margin: 50px auto;
+    padding : 20px 120px;
+    
+
+}
+
+.age_calculator h1{
+    font-size: 60px;
+    color: #e5f77c;
+    margin-bottom: 20px;
+}
+
+
+
+.age_calculator .input_box{
+    width: 40%;
+    height: 60px;
+    background: rgba(201, 245, 243, 0.2);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 20px;
+    border: none;
+    border-radius: 5px;
+    
+}
+
+input{
+    width: 200px;
+    height: 30px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+button{
+    width: 100px;
+    height: 30px;
+    background: #e5f77c;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #000;
+}
+
+p{
+    font-size: 20px;
+    color: #6bec92;
+    margin-top: 20px;
+}
