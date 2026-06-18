@@ -24,9 +24,9 @@
     function calculateAge() {
         let dob = new Date(userInput.value);
         let today = new Date();
-        let dm = (today.getMonth() + 1) - (dob.getMonth() + 1);
+        let dm = Math.abs(today.getMonth() + 1 - (dob.getMonth() + 1));
         let dy = today.getFullYear() - dob.getFullYear();
-        let dd = today.getDate() - dob.getDate();
+        let dd = Math.abs(today.getDate() - dob.getDate());
         
 
         document.getElementById("age").textContent = dy;
