@@ -1,38 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find your exact age in years, months and days.">
+  <title>Age Calculator</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="age_calculator">
-        <h1>Age Calculator</h1>
-    <div class="input_box">   
-        <input type="date" id="date" placeholder="Enter your date of birth">
-        <button id="calculate" onclick="calculateAge()">Calculate Age</button>
-    </div>
-        <p> Your age is <span id="age">0</span> years, <span id="months">0</span> months, and <span id="days">0</span> days.</p>
-    </div>
+  <main class="card">
+    <h1>Age Calculator</h1>
+    <p class="intro">Enter your date of birth to see your exact age today.</p>
 
-   
+    <form id="ageForm" class="form" novalidate>
+      <label for="date">Date of birth</label>
+      <div class="field">
+        <input type="date" id="date" required aria-describedby="message">
+        <button type="submit">Calculate age</button>
+      </div>
+      <p id="message" class="message" role="alert"></p>
+    </form>
 
-    <script >
-    let userInput = document.getElementById("date");
-    userInput.max = new Date().toISOString().split("T")[0];
-    function calculateAge() {
-        let dob = new Date(userInput.value);
-        let today = new Date();
-        let dm = Math.abs(today.getMonth() + 1 - (dob.getMonth() + 1));
-        let dy = today.getFullYear() - dob.getFullYear();
-        let dd = Math.abs(today.getDate() - dob.getDate());
-        
+    <dl class="result" aria-live="polite">
+      <div><dd id="years">0</dd><dt>Years</dt></div>
+      <div><dd id="months">0</dd><dt>Months</dt></div>
+      <div><dd id="days">0</dd><dt>Days</dt></div>
+    </dl>
+  </main>
 
-        document.getElementById("age").textContent = dy;
-        document.getElementById("months").textContent = dm;
-        document.getElementById("days").textContent = dd;
-    }
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
